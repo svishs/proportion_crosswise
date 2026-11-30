@@ -43,6 +43,19 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/compareDescription" />
 
+    <!-- Загрузить значения из первого экрана -->
+    <ImageButton
+        android:id="@+id/btnImport"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/blue_font"
+        android:contentDescription="@string/import_from_main"
+        android:elevation="4dp"
+        android:src="@drawable/ic_import"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/labelFirst" />
+
     <LinearLayout
         android:id="@+id/rowFirst"
         android:layout_width="wrap_content"
@@ -60,7 +73,8 @@
             android:ems="10"
             android:hint="@string/compare_hint_a"
             android:imeOptions="actionNext"
-            android:inputType="number|numberDecimal" />
+            android:inputType="number|numberDecimal"
+            android:textSize="20sp" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -77,7 +91,8 @@
             android:ems="10"
             android:hint="@string/compare_hint_b"
             android:imeOptions="actionNext"
-            android:inputType="number|numberDecimal" />
+            android:inputType="number|numberDecimal"
+            android:textSize="20sp" />
     </LinearLayout>
 
     <TextView
@@ -109,7 +124,8 @@
             android:ems="10"
             android:hint="@string/compare_hint_c"
             android:imeOptions="actionNext"
-            android:inputType="number|numberDecimal" />
+            android:inputType="number|numberDecimal"
+            android:textSize="20sp" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -126,41 +142,120 @@
             android:ems="10"
             android:hint="@string/compare_hint_d"
             android:imeOptions="actionDone"
-            android:inputType="number|numberDecimal" />
+            android:inputType="number|numberDecimal"
+            android:textSize="20sp" />
     </LinearLayout>
 
     <Button
         android:id="@+id/btnCompare"
-        android:layout_width="343dp"
+        android:layout_width="0dp"
         android:layout_height="55dp"
-        android:layout_marginTop="28dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
         android:backgroundTint="@color/green_primary"
+        android:elevation="4dp"
         android:text="@string/compare_button"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/rowSecond" />
+        app:layout_constraintTop_toBottomOf="@+id/compareResult" />
 
+    <!-- Текст с расчётами над кнопкой «Сравнить» -->
     <TextView
         android:id="@+id/compareResult"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="20dp"
         android:layout_marginEnd="16dp"
-        android:textSize="18sp"
+        android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnCompare" />
+        app:layout_constraintTop_toBottomOf="@+id/rowSecond" />
 
+    <!-- Жёлтая кнопка: очистка всех полей и результата (как на первом экране) -->
     <Button
         android:id="@+id/btnClearCompare"
-        android:layout_width="343dp"
-        android:layout_height="55dp"
-        android:layout_marginTop="24dp"
-        android:backgroundTint="@color/red_clear"
-        android:text="@string/compare_button_clear"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/yellow_clear"
+        android:elevation="4dp"
+        android:text="Х"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/compareResult" />
+        app:layout_constraintTop_toBottomOf="@+id/btnCompare" />
+
+    <!-- Увеличение размера текста в полях и результате (авторазмер, одна строка) -->
+    <Button
+        android:id="@+id/btnFontInc"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/blue_gray_font"
+        android:elevation="4dp"
+        android:maxLines="1"
+        android:text="@string/font_inc"
+        android:textColor="@color/blue_gray_font_text"
+        app:autoSizeMaxTextSize="18sp"
+        app:autoSizeMinTextSize="10sp"
+        app:autoSizeStepGranularity="1sp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnClearCompare" />
+
+    <!-- Уменьшение размера текста в полях и результате (авторазмер, одна строка) -->
+    <Button
+        android:id="@+id/btnFontDec"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="@color/blue_gray_font"
+        android:elevation="4dp"
+        android:maxLines="1"
+        android:text="@string/font_dec"
+        android:textColor="@color/blue_gray_font_text"
+        app:autoSizeMaxTextSize="18sp"
+        app:autoSizeMinTextSize="10sp"
+        app:autoSizeStepGranularity="1sp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnFontInc" />
+
+    <!-- Нижняя навигация: строка из двух колонок-иконок;
+         кнопка текущего экрана подчёркнута красной линией -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnNavMain"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:background="@drawable/nav_item_bg"
+            android:contentDescription="@string/nav_main"
+            android:elevation="4dp"
+            android:src="@drawable/ic_nav_proportion" />
+
+        <ImageButton
+            android:id="@+id/btnNavCompare"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:background="@drawable/nav_item_bg_active"
+            android:contentDescription="@string/menu_compare"
+            android:elevation="4dp"
+            android:src="@drawable/ic_nav_compare" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

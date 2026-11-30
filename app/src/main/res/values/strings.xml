@@ -1,19 +1,23 @@
 <resources>
     <string name="app_name">Вычисление пропорции</string>
     <string name="app_title">Расчёт пропорций</string>
-    <string name="button_calculate">Рассчитать</string>
-    <string name="button_clear_all">Очистить всё</string>
-    <string name="button_clear">Очистить поле</string>
-    <string name="hint_unit">штуки/литры</string>
-    <string name="hint_currency">рубли</string>
-    <string name="toast_zero_field">Поле с одним числом равно нулю</string>
-    <string name="toast_missing_value">Установите хотя бы 1 значение</string>
-    <string name="toast_empty_base_fields">Заполните оба верхних поля (a и b)</string>
+    <string name="nav_main">Пропорция</string>
+    <string name="font_inc">А+</string>
+    <string name="font_dec">А-</string>
+    <string name="import_from_main">Загрузить значения из первого экрана</string>
+    <string name="result_sentence">Если %1$s соответствует %2$s, то %3$s соответствует %4$s</string>
+    <string name="formula_line">X = %1$s*%2$s÷%3$s = %4$s</string>
+    <string name="need_three_values">Необходимо заполнить 3 из 4 значений</string>
 
     <!-- Меню приложения -->
     <string name="menu_compare">Сравнение</string>
     <string name="menu_help">Помощь</string>
     <string name="menu_about">О программе</string>
+    <string name="menu_decimals">Десятичные знаки</string>
+    <string name="drawer_open">Открыть меню</string>
+    <string name="drawer_close">Закрыть меню</string>
+    <string name="decimals_title">Десятичные знаки</string>
+    <string name="decimals_hint">Количество знаков после запятой в результатах (0–6)</string>
 
     <!-- Экран «Сравнение» -->
     <string name="title_compare">Сравнение</string>
@@ -36,13 +40,13 @@
     <!-- Экран «Помощь» -->
     <string name="title_help">Помощь</string>
     <string name="help_menu_title">Меню</string>
-    <string name="help_menu_text">Откройте меню (три точки в правом верхнем углу), чтобы перейти к разделам «Сравнение», «Помощь» и «О программе».</string>
+    <string name="help_menu_text">Переключайтесь между экранами «Пропорция» и «Сравнение» зелёными кнопками внизу. Меню открывается кнопкой в левом верхнем углу или свайпом от левого края экрана и содержит разделы «Сравнение», «Десятичные знаки», «Помощь» и «О программе».</string>
     <string name="help_calc_title">Расчёт пропорции</string>
-    <string name="help_calc_text">Введите известную пару чисел в верхние поля (например, 5 штук — 250 рублей), затем одно из чисел нижней пары и нажмите «Рассчитать». Неизвестный член пропорции находится по правилу креста:\n\nd = c·b / a  или  c = a·d / b\n\nЧисла a и b не должны быть равны нулю.</string>
+    <string name="help_calc_text">Введите любые три числа из четырёх полей — недостающее четвёртое вычисляется автоматически по правилу креста (например, d = c·b / a).\n\nКнопки «А+» и «А-» изменяют размер текста в полях, жёлтая кнопка «Х» очищает все поля.\n\nКоличество десятичных знаков в результате задаётся пунктом меню «Десятичные знаки».</string>
     <string name="help_clear_title">Кнопки очистки</string>
-    <string name="help_clear_text">Красная кнопка «Х» рядом с полями очищает соответствующие поля, кнопка «Очистить всё» удаляет значения из всех четырёх полей.</string>
+    <string name="help_clear_text">Жёлтая кнопка «Х» очищает все поля экрана (на «Сравнении» — также убирает результат).</string>
     <string name="help_compare_title">Экран «Сравнение»</string>
-    <string name="help_compare_text">Раздел вычисляет цену за единицу для двух вариантов (цена A / кол-во A и цена B / кол-во B) и показывает, какая дробь меньше, то есть какой вариант дешевле.</string>
+    <string name="help_compare_text">Раздел вычисляет цену за единицу для двух вариантов (цена A / кол-во A и цена B / кол-во B) и показывает, какая дробь меньше, то есть какой вариант дешевле. При первом открытии значения num1 и num2 первого экрана подставляются автоматически, кнопка-иконка справа загружает их заново.</string>
 
     <!-- Экран «О программе» -->
     <string name="title_about">О программе</string>

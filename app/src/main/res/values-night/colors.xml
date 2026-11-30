@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- В тёмной теме рамка полей и черта дроби делаются светлыми,
+         чтобы оставаться видимыми на тёмном фоне -->
+    <color name="field_border">#FFFFFFFF</color>
+    <color name="fraction_bar">#FFFFFFFF</color>
+</resources>

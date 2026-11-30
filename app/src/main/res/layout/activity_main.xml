@@ -1,163 +1,321 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
-    tools:layout_editor_absoluteX="0dp"
-    tools:layout_editor_absoluteY="0dp">
+    tools:context=".MainActivity">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorSurface"
-        android:elevation="4dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:title="@string/app_title" />
+        android:layout_height="match_parent">
 
-    <Button
-        android:id="@+id/calc"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="28dp"
-        android:layout_marginEnd="16dp"
-        android:backgroundTint="@color/green_primary"
-        android:text="@string/button_calculate"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/cl2" />
-
-    <Button
-        android:id="@+id/clAllBut"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="28dp"
-        android:layout_marginEnd="16dp"
-        android:text="@string/button_clear_all"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/calc" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl1"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar">
-
-        <!-- горизонтальная цепочка: поля делят свободную ширину поровну, кнопка «Х» фиксированного размера -->
-        <EditText
-            android:id="@+id/num1"
-            android:layout_width="0dp"
-            android:layout_height="59dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="12dp"
-            android:hint="@string/hint_unit"
-            android:imeOptions="actionDone"
-            android:inputType="number|numberDecimal"
-            app:layout_constraintEnd_toStartOf="@+id/num2"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <EditText
-            android:id="@+id/num2"
-            android:layout_width="0dp"
-            android:layout_height="59dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="12dp"
-            android:hint="@string/hint_currency"
-            android:imeOptions="actionDone"
-            android:inputType="number|numberDecimal"
-            app:layout_constraintEnd_toStartOf="@+id/clBut1"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@+id/num1"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <Button
-            android:id="@+id/clBut1"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="16dp"
-            android:backgroundTint="@color/red_clear"
-            android:text="Х"
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorSurface"
+            android:elevation="4dp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/num2"
-            app:layout_constraintTop_toTopOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl2"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/cl1">
-
-        <!-- поля нижней пары также делят ширину поровну -->
-        <EditText
-            android:id="@+id/num3"
-            android:layout_width="0dp"
-            android:layout_height="59dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="12dp"
-            android:hint="@string/hint_unit"
-            android:imeOptions="actionDone"
-            android:inputType="number|numberDecimal"
-            app:layout_constraintEnd_toStartOf="@+id/num4"
-            app:layout_constraintHorizontal_weight="1"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:title="@string/app_title" />
 
-        <EditText
-            android:id="@+id/num4"
-            android:layout_width="0dp"
-            android:layout_height="59dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="16dp"
-            android:hint="@string/hint_currency"
-            android:imeOptions="actionDone"
-            android:inputType="number|numberDecimal"
+        <!-- Пропорция в виде дробей: num1/num3 = num2/num4 -->
+        <LinearLayout
+            android:id="@+id/rowMain"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@+id/num3"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolbar">
 
-        <!-- кнопки очистки выровнены под своими полями -->
+            <!-- Левая дробь: num1 над чертой, num3 под чертой -->
+            <LinearLayout
+                android:id="@+id/columnLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <EditText
+                        android:id="@+id/num1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:background="@drawable/edit_text_border"
+                        android:imeOptions="actionNext"
+                        android:inputType="number|numberDecimal"
+                        android:maxWidth="240dp"
+                        android:minHeight="59dp"
+                        android:minWidth="72dp"
+                        android:textSize="20sp" />
+
+                    <!-- красная метка неизвестной: строго по центру поля -->
+                    <TextView
+                        android:id="@+id/xMark1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:text="X"
+                        android:textColor="@color/red_clear"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <!-- черта дроби: ширина автоматически равна ширине колонки -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@color/fraction_bar" />
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <EditText
+                        android:id="@+id/num3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:background="@drawable/edit_text_border"
+                        android:imeOptions="actionNext"
+                        android:inputType="number|numberDecimal"
+                        android:maxWidth="240dp"
+                        android:minHeight="59dp"
+                        android:minWidth="72dp"
+                        android:textSize="20sp" />
+
+                    <!-- красная метка неизвестной: строго по центру поля -->
+                    <TextView
+                        android:id="@+id/xMark3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:text="X"
+                        android:textColor="@color/red_clear"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- знак равенства между чертами дробей -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:text="="
+                android:textSize="32sp" />
+
+            <!-- Правая дробь: num2 над чертой, num4 под чертой -->
+            <LinearLayout
+                android:id="@+id/columnRight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <EditText
+                        android:id="@+id/num2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:background="@drawable/edit_text_border"
+                        android:imeOptions="actionNext"
+                        android:inputType="number|numberDecimal"
+                        android:maxWidth="240dp"
+                        android:minHeight="59dp"
+                        android:minWidth="72dp"
+                        android:textSize="20sp" />
+
+                    <!-- красная метка неизвестной: строго по центру поля -->
+                    <TextView
+                        android:id="@+id/xMark2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:text="X"
+                        android:textColor="@color/red_clear"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <!-- черта дроби: ширина автоматически равна ширине колонки -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@color/fraction_bar" />
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <EditText
+                        android:id="@+id/num4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:background="@drawable/edit_text_border"
+                        android:imeOptions="actionDone"
+                        android:inputType="number|numberDecimal"
+                        android:maxWidth="240dp"
+                        android:minHeight="59dp"
+                        android:minWidth="72dp"
+                        android:textSize="20sp" />
+
+                    <!-- красная метка неизвестной: строго по центру поля -->
+                    <TextView
+                        android:id="@+id/xMark4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:text="X"
+                        android:textColor="@color/red_clear"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Формула с результатом (первая строка) и фраза (вторая строка) -->
+        <TextView
+            android:id="@+id/resultSentence"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="16dp"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/rowMain" />
+
+        <!-- Жёлтая кнопка: очистка всех полей -->
         <Button
-            android:id="@+id/clBut3"
+            android:id="@+id/btnClearAll"
             android:layout_width="56dp"
             android:layout_height="56dp"
             android:layout_marginTop="16dp"
-            android:backgroundTint="@color/red_clear"
+            android:layout_marginEnd="16dp"
+            android:backgroundTint="@color/yellow_clear"
+            android:elevation="4dp"
             android:text="Х"
-            app:layout_constraintStart_toStartOf="@+id/num3"
-            app:layout_constraintTop_toBottomOf="@+id/num3" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/resultSentence" />
 
+        <!-- Увеличение размера текста в полях (авторазмер, одна строка) -->
         <Button
-            android:id="@+id/clBut4"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_marginTop="16dp"
-            android:backgroundTint="@color/red_clear"
-            android:text="Х"
-            app:layout_constraintEnd_toEndOf="@+id/num4"
-            app:layout_constraintTop_toBottomOf="@+id/num4" />
+            android:id="@+id/btnFontInc"
+            android:layout_width="64dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            android:backgroundTint="@color/blue_gray_font"
+            android:elevation="4dp"
+            android:maxLines="1"
+            android:text="@string/font_inc"
+            android:textColor="@color/blue_gray_font_text"
+            app:autoSizeMaxTextSize="18sp"
+            app:autoSizeMinTextSize="10sp"
+            app:autoSizeStepGranularity="1sp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btnClearAll" />
+
+        <!-- Уменьшение размера текста в полях (авторазмер, одна строка) -->
+        <Button
+            android:id="@+id/btnFontDec"
+            android:layout_width="64dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            android:backgroundTint="@color/blue_gray_font"
+            android:elevation="4dp"
+            android:maxLines="1"
+            android:text="@string/font_dec"
+            android:textColor="@color/blue_gray_font_text"
+            app:autoSizeMaxTextSize="18sp"
+            app:autoSizeMinTextSize="10sp"
+            app:autoSizeStepGranularity="1sp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btnFontInc" />
+
+        <!-- Нижняя навигация: строка из двух колонок-иконок;
+             кнопка текущего экрана подчёркнута красной линией -->
+        <LinearLayout
+            android:id="@+id/bottomNav"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <ImageButton
+                android:id="@+id/btnNavMain"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:background="@drawable/nav_item_bg_active"
+                android:contentDescription="@string/nav_main"
+                android:elevation="4dp"
+                android:src="@drawable/ic_nav_proportion" />
+
+            <ImageButton
+                android:id="@+id/btnNavCompare"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:background="@drawable/nav_item_bg"
+                android:contentDescription="@string/menu_compare"
+                android:elevation="4dp"
+                android:src="@drawable/ic_nav_compare" />
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Боковое меню: открывается свайпом слева направо и кнопкой в тулбаре -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navView"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:fitsSystemWindows="true"
+        app:headerLayout="@layout/nav_header"
+        app:menu="@menu/menu_drawer" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

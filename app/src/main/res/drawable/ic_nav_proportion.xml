@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- дробь a/b: числитель, черта, знаменатель -->
+    <path
+        android:fillColor="@color/nav_icon_dark"
+        android:pathData="M9,3.5h6v3.5h-6z" />
+    <path
+        android:fillColor="@color/nav_icon_dark"
+        android:pathData="M4,10.25h16v3.5H4z" />
+    <path
+        android:fillColor="@color/nav_icon_dark"
+        android:pathData="M9,17h6v3.5h-6z" />
+</vector>

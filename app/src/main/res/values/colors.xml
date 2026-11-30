@@ -4,4 +4,12 @@
     <color name="white">#FFFFFFFF</color>
     <color name="green_primary">#4CAF50</color>
     <color name="red_clear">#F44336</color>
+    <color name="blue_font">#2196F3</color>
+    <color name="yellow_clear">#FFC107</color>
+    <color name="field_border">#FF000000</color>
+    <color name="fraction_bar">#FF000000</color>
+    <color name="blue_gray_font">#B0BEC5</color>
+    <color name="blue_gray_font_text">#FF263238</color>
+    <color name="nav_bg_gray">#BDBDBD</color>
+    <color name="nav_icon_dark">#FF37474F</color>
 </resources>
