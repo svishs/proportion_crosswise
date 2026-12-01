@@ -187,6 +187,20 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
+        // ноль в любом заполненном поле: расчёт не выполняется
+        if (v.any { it != null && it == 0f }) {
+            if (filled == 3) {
+                // пустое поле остаётся помеченным X, но без значения
+                computedField = fields[v.indexOfFirst { it == null }]
+            } else {
+                computedField = null
+            }
+            computedValue = null
+            binding.resultSentence.text = getString(R.string.zero_not_calculated)
+            refreshXOverlays()
+            return
+        }
+
         if (filled == 3) {
             val idx = v.indexOfFirst { it == null }
             val divisor: Float? = when (idx) {
@@ -302,6 +316,8 @@ class MainActivity : AppCompatActivity() {
         fields.forEach { it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fieldTextSizeSp) }
         listOf(binding.xMark1, binding.xMark2, binding.xMark3, binding.xMark4)
             .forEach { it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fieldTextSizeSp) }
+        // фраза с формулой масштабируется вместе с полями
+        binding.resultSentence.setTextSize(TypedValue.COMPLEX_UNIT_SP, fieldTextSizeSp)
     }
 
     // при уходе с экрана снимаем фокус с полей ввода и прячем клавиатуру,

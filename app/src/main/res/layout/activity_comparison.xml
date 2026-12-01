@@ -66,6 +66,16 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/labelFirst">
 
+        <!-- зелёная галочка слева от numA: вариант A — меньшая дробь -->
+        <ImageView
+            android:id="@+id/checkA"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@string/cd_best_variant"
+            android:src="@drawable/ic_check"
+            android:visibility="invisible" />
+
         <EditText
             android:id="@+id/numA"
             android:layout_width="139dp"
@@ -117,6 +127,16 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/labelSecond">
 
+        <!-- зелёная галочка слева от numC: вариант B — меньшая дробь -->
+        <ImageView
+            android:id="@+id/checkC"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@string/cd_best_variant"
+            android:src="@drawable/ic_check"
+            android:visibility="invisible" />
+
         <EditText
             android:id="@+id/numC"
             android:layout_width="139dp"
@@ -146,21 +166,7 @@
             android:textSize="20sp" />
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btnCompare"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        android:backgroundTint="@color/green_primary"
-        android:elevation="4dp"
-        android:text="@string/compare_button"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/compareResult" />
-
-    <!-- Текст с расчётами над кнопкой «Сравнить» -->
+    <!-- Текст с расчётами -->
     <TextView
         android:id="@+id/compareResult"
         android:layout_width="0dp"
@@ -184,7 +190,7 @@
         android:elevation="4dp"
         android:text="Х"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnCompare" />
+        app:layout_constraintTop_toBottomOf="@+id/compareResult" />
 
     <!-- Увеличение размера текста в полях и результате (авторазмер, одна строка) -->
     <Button

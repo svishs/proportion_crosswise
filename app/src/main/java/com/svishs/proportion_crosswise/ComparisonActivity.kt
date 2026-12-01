@@ -8,8 +8,6 @@ import android.util.TypedValue
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
-import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -44,7 +42,6 @@ class ComparisonActivity : AppCompatActivity() {
         val inpB: EditText = binding.numB
         val inpC: EditText = binding.numC
         val inpD: EditText = binding.numD
-        val outResult: TextView = binding.compareResult
 
         // удаление незначащих нулей после запятой при вводе
         listOf(inpA, inpB, inpC, inpD).forEach { it.addTextChangedListener(trimWatcher) }
@@ -69,48 +66,8 @@ class ComparisonActivity : AppCompatActivity() {
             )
         }
 
-        binding.btnCompare.setOnClickListener {
-            if (inpA.text.toString().isNotBlank() && inpB.text.toString().isNotBlank() &&
-                inpC.text.toString().isNotBlank() && inpD.text.toString().isNotBlank()) {
-
-                val a: Float = inpA.text.toString().toFloatOrNull() ?: 0f
-                val b: Float = inpB.text.toString().toFloatOrNull() ?: 0f
-                val c: Float = inpC.text.toString().toFloatOrNull() ?: 0f
-                val d: Float = inpD.text.toString().toFloatOrNull() ?: 0f
-
-                // знаменатели дробей (кол-во A и кол-во B) не могут быть нулевыми
-                if (a == 0f || c == 0f) {
-                    Toast.makeText(this, R.string.toast_denominator_zero, Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-
-                // дроби для сравнения: b/a и d/c; крест-накрест: b/a и d/c  <=>  b·c и d·a
-                val cross1: Float = b * c
-                val cross2: Float = d * a
-
-                // показываем, какая дробь меньше (меньше b/a — вариант A дешевле)
-                val verdictRes = when {
-                    abs(cross1 - cross2) < 0.000001f -> R.string.compare_result_equal
-                    cross1 < cross2 -> R.string.compare_result_first
-                    else -> R.string.compare_result_second
-                }
-
-                val f1: Float = b / a
-                val f2: Float = d / c
-                val fmt = "%." + ProportionState.decimalPlaces + "f"
-                val details: String = getString(
-                    R.string.compare_details_format,
-                    NumberUtils.trimInsignificantZeros(String.format(Locale.US, fmt, f1)),
-                    NumberUtils.trimInsignificantZeros(String.format(Locale.US, fmt, f2)),
-                    NumberUtils.trimInsignificantZeros(String.format(Locale.US, fmt, abs(f1 - f2)))
-                )
-
-                outResult.text = getString(verdictRes) + "\n\n" + details
-            }
-            else {
-                Toast.makeText(this, R.string.toast_fill_all_fields, Toast.LENGTH_SHORT).show()
-            }
-        }
+        // расчёт выполняется автоматически при изменении любого поля
+        updateComparison()
 
         binding.btnClearCompare.setOnClickListener(clearListener)
     }
@@ -133,6 +90,55 @@ class ComparisonActivity : AppCompatActivity() {
                 ProportionState.autoCopiedToCompare = true
             }
         }
+    }
+
+    // Автоматический расчёт: сравниваются дроби b/a и d/c;
+    // меньшая дробь отмечается зелёной галочкой, при равенстве — обе
+    private fun updateComparison() {
+        val a: Float? = binding.numA.text.toString().toFloatOrNull()
+        val b: Float? = binding.numB.text.toString().toFloatOrNull()
+        val c: Float? = binding.numC.text.toString().toFloatOrNull()
+        val d: Float? = binding.numD.text.toString().toFloatOrNull()
+
+        if (a == null || b == null || c == null || d == null) {
+            binding.checkA.visibility = View.INVISIBLE
+            binding.checkC.visibility = View.INVISIBLE
+            binding.compareResult.text = getString(R.string.need_all_four)
+            return
+        }
+
+        if (a == 0f || b == 0f || c == 0f || d == 0f) {
+            binding.checkA.visibility = View.INVISIBLE
+            binding.checkC.visibility = View.INVISIBLE
+            binding.compareResult.text = getString(R.string.zero_not_compared)
+            return
+        }
+
+        // дроби для сравнения: b/a и d/c; крест-накрест: b/a и d/c  <=>  b·c и d·a
+        val cross1: Float = b * c
+        val cross2: Float = d * a
+        val equal = abs(cross1 - cross2) < 0.000001f
+
+        val verdictRes = when {
+            equal -> R.string.compare_result_equal
+            cross1 < cross2 -> R.string.compare_result_first
+            else -> R.string.compare_result_second
+        }
+
+        val f1: Float = b / a
+        val f2: Float = d / c
+        val fmt = "%." + ProportionState.decimalPlaces + "f"
+        val details: String = getString(
+            R.string.compare_details_format,
+            NumberUtils.trimInsignificantZeros(String.format(Locale.US, fmt, f1)),
+            NumberUtils.trimInsignificantZeros(String.format(Locale.US, fmt, f2)),
+            NumberUtils.trimInsignificantZeros(String.format(Locale.US, fmt, abs(f1 - f2)))
+        )
+        binding.compareResult.text = getString(verdictRes) + "\n\n" + details
+
+        // галочка у дроби, которая меньше; при равенстве — у обеих
+        binding.checkA.visibility = if (equal || cross1 < cross2) View.VISIBLE else View.INVISIBLE
+        binding.checkC.visibility = if (equal || cross2 < cross1) View.VISIBLE else View.INVISIBLE
     }
 
     // при уходе с экрана снимаем фокус с полей ввода и прячем клавиатуру,
@@ -183,6 +189,8 @@ class ComparisonActivity : AppCompatActivity() {
                 }
             }
             justTypedTrailingZero = false
+            // пересчёт при каждом изменении ввода
+            updateComparison()
         }
     }
 

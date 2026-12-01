@@ -8,6 +8,11 @@
     <string name="result_sentence">Если %1$s соответствует %2$s, то %3$s соответствует %4$s</string>
     <string name="formula_line">X = %1$s*%2$s÷%3$s = %4$s</string>
     <string name="need_three_values">Необходимо заполнить 3 из 4 значений</string>
+    <string name="zero_not_calculated">Для нулей расчёт не делаю</string>
+    <string name="cd_num1">Числитель левой дроби</string>
+    <string name="cd_num2">Числитель правой дроби</string>
+    <string name="cd_num3">Знаменатель левой дроби</string>
+    <string name="cd_num4">Знаменатель правой дроби</string>
 
     <!-- Меню приложения -->
     <string name="menu_compare">Сравнение</string>
@@ -24,18 +29,17 @@
     <string name="compare_description">Сравнение цены за единицу двух вариантов (b/a и d/c) — показывается, какая дробь меньше</string>
     <string name="compare_first_fraction">Первая дробь</string>
     <string name="compare_second_fraction">Вторая дробь</string>
-    <string name="compare_button">Сравнить</string>
-    <string name="compare_button_clear">Очистить</string>
     <string name="compare_hint_a">кол-во A</string>
     <string name="compare_hint_b">цена A</string>
     <string name="compare_hint_c">кол-во B</string>
     <string name="compare_hint_d">цена B</string>
+    <string name="cd_best_variant">Лучший (более дешёвый) вариант</string>
     <string name="compare_result_equal">Дроби равны (b/a = d/c) — цены за единицу одинаковы</string>
     <string name="compare_result_first">Первая дробь меньше (b/a &lt; d/c) — вариант A дешевле</string>
     <string name="compare_result_second">Вторая дробь меньше (d/c &lt; b/a) — вариант B дешевле</string>
     <string name="compare_details_format">b/a = %1$s\nd/c = %2$s</string>
-    <string name="toast_denominator_zero">Кол-во A и кол-во B не могут быть равны нулю</string>
-    <string name="toast_fill_all_fields">Заполните все четыре поля</string>
+    <string name="need_all_four">Заполните все 4 поля</string>
+    <string name="zero_not_compared">Не рассчитываю для нулей. Измените значение</string>
 
     <!-- Экран «Помощь» -->
     <string name="title_help">Помощь</string>
@@ -46,7 +50,7 @@
     <string name="help_clear_title">Кнопки очистки</string>
     <string name="help_clear_text">Жёлтая кнопка «Х» очищает все поля экрана (на «Сравнении» — также убирает результат).</string>
     <string name="help_compare_title">Экран «Сравнение»</string>
-    <string name="help_compare_text">Раздел вычисляет цену за единицу для двух вариантов (цена A / кол-во A и цена B / кол-во B) и показывает, какая дробь меньше, то есть какой вариант дешевле. При первом открытии значения num1 и num2 первого экрана подставляются автоматически, кнопка-иконка справа загружает их заново.</string>
+    <string name="help_compare_text">Раздел вычисляет цену за единицу для двух вариантов (цена A / кол-во A и цена B / кол-во B) и показывает, какая дробь меньше, то есть какой вариант дешевле. Расчёт выполняется автоматически при заполнении полей, меньшая дробь отмечается зелёной галочкой. При первом открытии значения num1 и num2 первого экрана подставляются автоматически, кнопка-иконка справа загружает их заново.</string>
 
     <!-- Экран «О программе» -->
     <string name="title_about">О программе</string>
