@@ -26,7 +26,6 @@
 
     <!-- Экран «Сравнение» -->
     <string name="title_compare">Сравнение</string>
-    <string name="compare_description">Сравнение цены за единицу двух вариантов (b/a и d/c) — показывается, какая дробь меньше</string>
     <string name="compare_first_fraction">Первая дробь</string>
     <string name="compare_second_fraction">Вторая дробь</string>
     <string name="compare_hint_a">кол-во A</string>
