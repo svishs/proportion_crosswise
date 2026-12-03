@@ -225,28 +225,27 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/rowMain" />
 
-        <!-- Жёлтая кнопка: очистка всех полей -->
-        <Button
+        <!-- Жёлтая кнопка: очистка всех полей (слева, с тенью справа и снизу) -->
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnClearAll"
             android:layout_width="56dp"
             android:layout_height="56dp"
+            android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
-            android:backgroundTint="@color/yellow_clear"
-            android:elevation="4dp"
+            android:background="@drawable/x_button_bg"
             android:text="Х"
-            app:layout_constraintEnd_toEndOf="parent"
+            android:textColor="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/resultSentence" />
 
-        <!-- Увеличение размера текста в полях (авторазмер, одна строка) -->
-        <Button
+        <!-- Увеличение размера текста в полях (авторазмер, тень справа и снизу) -->
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnFontInc"
             android:layout_width="64dp"
             android:layout_height="48dp"
             android:layout_marginTop="12dp"
             android:layout_marginEnd="16dp"
-            android:backgroundTint="@color/blue_gray_font"
-            android:elevation="4dp"
+            android:background="@drawable/font_button_bg"
             android:maxLines="1"
             android:text="@string/font_inc"
             android:textColor="@color/blue_gray_font_text"
@@ -257,15 +256,14 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/btnClearAll" />
 
-        <!-- Уменьшение размера текста в полях (авторазмер, одна строка) -->
-        <Button
+        <!-- Уменьшение размера текста в полях (авторазмер, тень справа и снизу) -->
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnFontDec"
             android:layout_width="64dp"
             android:layout_height="48dp"
             android:layout_marginTop="12dp"
             android:layout_marginEnd="16dp"
-            android:backgroundTint="@color/blue_gray_font"
-            android:elevation="4dp"
+            android:background="@drawable/font_button_bg"
             android:maxLines="1"
             android:text="@string/font_dec"
             android:textColor="@color/blue_gray_font_text"
