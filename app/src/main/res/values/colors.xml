@@ -14,4 +14,7 @@
     <color name="blue_gray_font_text">#FF263238</color>
     <color name="nav_bg_gray">#BDBDBD</color>
     <color name="nav_icon_dark">#FF37474F</color>
+    <!-- цвет фона иконки приложения (добавлен при обновлении иконок) -->
+    <color name="ic_launcher_background">#7BE29E</color>
 </resources>
+
